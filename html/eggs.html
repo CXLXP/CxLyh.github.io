@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>✨ 彩蛋 · 星落如雨</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #0a0f1e;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+    }
+    .back-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(5px);
+      color: white;
+      text-decoration: none;
+      padding: 12px 25px;
+      border-radius: 40px;
+      border: 2px solid rgba(255, 215, 0, 0.5);
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .back-btn:hover {
+      background: rgba(255, 215, 0, 0.3);
+      transform: scale(1.05);
+    }
+    .fall-item {
+      position: absolute;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back-btn">← 返回主页</a>
+
+  <script>
+    // 爱心和星星
+    const symbols = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '🤎', '✨', '⭐', '🌟', '💫', '⭐️'];
+    
+    function createFallItem() {
+      const item = document.createElement('div');
+      item.className = 'fall-item';
+      
+      // 随机符号
+      const randomSymbol = symbols[Math.floor(Math.random() * symbols.length)];
+      item.textContent = randomSymbol;
+      
+      // 随机大小
+      const size = Math.random() * 40 + 20; // 20-60px
+      item.style.fontSize = size + 'px';
+      
+      // 随机位置
+      item.style.left = Math.random() * 100 + 'vw';
+      
+      // 随机动画时长
+      const duration = Math.random() * 4 + 3; // 3-7秒
+      item.style.animationDuration = duration + 's';
+      
+      // 随机延迟
+      item.style.animationDelay = Math.random() * 5 + 's';
+      
+      document.body.appendChild(item);
+      
+      // 自动清理
+      setTimeout(() => {
+        item.remove();
+      }, duration * 1000 + 5000);
+    }
+    
+    // 每秒生成10-20个
+    setInterval(() => {
+      const count = Math.floor(Math.random() * 10) + 10; // 10-20个
+      for (let i = 0; i < count; i++) {
+        setTimeout(createFallItem, i * 50);
+      }
+    }, 800);
+    
+    // 立即生成一批
+    for (let i = 0; i < 30; i++) {
+      setTimeout(createFallItem, i * 30);
+    }
+  </script>
+</body>
+</html>

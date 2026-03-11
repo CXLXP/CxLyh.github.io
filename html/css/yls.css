@@ -1,0 +1,434 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Noto Serif SC', '宋体', serif;
+}
+
+body {
+  background: #faf3e8;
+  background-image: linear-gradient(45deg, #f5e9d8 0%, #fcf5ea 100%),
+                    radial-gradient(circle at 10% 20%, rgba(180, 70, 30, 0.03) 0%, transparent 30%),
+                    radial-gradient(circle at 90% 80%, rgba(200, 140, 60, 0.03) 0%, transparent 40%);
+  color: #2d2418;
+  line-height: 1.6;
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+body > * {
+  width: 100%;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 导航栏 */
+.dh {
+  background: #9e2a2b;
+  background: linear-gradient(135deg, #8b1e1f, #aa3a3b);
+  border-radius: 48px;
+  padding: 12px 28px;
+  margin-bottom: 40px;
+  box-shadow: 0 8px 16px rgba(130, 30, 20, 0.3);
+  border: 1px solid #d6a15a;
+  width: 100%;
+}
+
+.dhz ul {
+  display: flex;
+  list-style: none;
+  justify-content: flex-end;
+  gap: 32px;
+}
+
+.dhz a {
+  color: #ffecbf;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.1rem;
+  padding: 8px 4px;
+  border-bottom: 2px solid transparent;
+  transition: 0.2s;
+}
+
+.dhz a:hover {
+  border-bottom-color: #f5c98e;
+  color: #fff2d7;
+}
+
+/* 标题区域 */
+section:first-of-type {
+  text-align: center;
+  margin-bottom: 40px;
+  width: 100%;
+}
+
+.hong {
+  color: #a82424;
+  font-size: 2.8rem;
+  letter-spacing: 6px;
+  text-shadow: 3px 3px 0 rgba(190, 110, 50, 0.15);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.dabt {
+  display: inline-block;
+  font-size: 1.8rem;
+  background: linear-gradient(to right, #7a4e2e, #b87c4b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 600;
+  border-bottom: 3px double #c39a6b;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.dabt::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: #b54a35;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.dabt:hover {
+  color: #8b3c2c;
+  background: linear-gradient(to right, #5a3a22, #9e643a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  transform: scale(1.02);
+}
+
+.dabt:hover::after {
+  width: 80%;
+}
+
+/* 日期输入框 */
+input[type="date"] {
+  padding: 10px 20px;
+  border: 2px solid #d6b28c;
+  border-radius: 40px;
+  background: #fffcf5;
+  font-size: 1rem;
+  margin: 20px auto;
+  outline: none;
+  transition: 0.2s;
+  width: 220px;
+  display: block;
+}
+
+input[type="date"]:focus {
+  border-color: #b54a35;
+  box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.2);
+}
+
+/* 日历表格 */
+table {
+  margin: 0 auto 40px;
+  border-collapse: separate;
+  border-spacing: 6px;
+  background: #ecdcc0;
+  padding: 20px;
+  border-radius: 40px;
+  box-shadow: 0 15px 30px rgba(120, 60, 20, 0.25);
+  border: 2px solid #c9a87c;
+}
+
+td {
+  width: 60px;
+  height: 60px;
+  text-align: center;
+  background: #fef6e6;
+  border-radius: 20px;
+  font-weight: 500;
+  font-size: 1.2rem;
+  box-shadow: inset 0 -2px 0 #dbb58b, 0 4px 8px rgba(0,0,0,0.05);
+  transition: 0.15s;
+  border: 1px solid #ebd2b2;
+}
+
+td a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: #4e3626;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+td:hover {
+  background: #e3c184;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(180, 90, 30, 0.25);
+}
+
+td:hover a {
+  color: #2a1a0e;
+}
+
+/* 图片区域 */
+section:last-of-type {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: 30px auto;
+  width: 100%;
+}
+
+section:last-of-type img {
+  height: 110px;
+  width: auto;
+  border-radius: 28px;
+  border: 4px solid #e2c29b;
+  box-shadow: 0 10px 18px rgba(100, 50, 15, 0.25);
+  transition: 0.2s;
+  object-fit: cover;
+}
+
+section:last-of-type img:hover {
+  transform: scale(1.03);
+  border-color: #b86b3a;
+}
+
+/* 日期页面专用样式 - 奶白黄色背景 */
+body.history-page {
+  background: #fdf7ed;
+  background-image: linear-gradient(45deg, #faf1e2 0%, #fff7eb 100%);
+}
+
+/* 日期页面文字颜色加深 */
+body.history-page p,
+body.history-page .dabt {
+  color: #2d2418;
+}
+
+/* 日期页面的红色标题保留红色（如果也想改掉就删掉这段） */
+body.history-page .hong {
+  color: #a82424;
+} 
+ 
+
+/* 日期页面 - 所有文字区域加白色底 */
+body.history-page section {
+  background: rgba(255, 250, 240, 0.85);  /* 半透明白色 */
+  padding: 20px;
+  border-radius: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  backdrop-filter: blur(2px);  /* 轻微毛玻璃 */
+}
+
+/* 日期页面 - 段落文字清晰 */
+body.history-page p {
+  background: white;  /* 纯白底 */
+  padding: 12px 18px;
+  border-radius: 40px;
+  margin: 12px 0;
+  border-left: 6px solid #b54a35;  /* 小红边点缀 */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  color: #1f1a14;  /* 深色字 */
+  font-size: 1.1rem;
+}
+
+/* 日期页面 - 标题也加底 */
+body.history-page .dabt {
+  background: rgba(255, 255, 255, 0.7);
+  padding: 8px 24px;
+  border-radius: 60px;
+  display: inline-block;
+}
+
+/* ===== 日历区域爆改版 ===== */
+.calendar-wrapper {
+  background: linear-gradient(145deg, #faf0e0, #f5e2cc);
+  border-radius: 80px 80px 40px 40px;
+  padding: 40px 30px 30px;
+  margin: 40px 0;
+  box-shadow: 0 25px 40px rgba(120, 60, 20, 0.3);
+  border: 3px solid #d6b28c;
+  position: relative;
+  overflow: hidden;
+}
+
+.calendar-wrapper::before {
+  content: "📜";
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  font-size: 80px;
+  opacity: 0.1;
+  transform: rotate(-15deg);
+}
+
+.calendar-wrapper::after {
+  content: "⏳";
+  position: absolute;
+  bottom: -10px;
+  right: 20px;
+  font-size: 80px;
+  opacity: 0.1;
+  transform: rotate(15deg);
+}
+
+.calendar-title {
+  text-align: center;
+  font-size: 2.2rem;
+  color: #9e2a2b;
+  margin-top: -20px;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.calendar-title span {
+  background: #dbbc8c;
+  padding: 8px 25px;
+  border-radius: 60px;
+  color: #4a2e1e;
+  font-size: 1.2rem;
+  box-shadow: inset 0 2px 5px rgba(255, 245, 200, 0.8);
+}
+
+/* 表格全新样式 */
+.calendar-table {
+  margin: 0 auto;
+  border-collapse: separate;
+  border-spacing: 8px;
+  width: 100%;
+}
+
+.calendar-table th {
+  background: #b54a35;
+  color: #ffecbf;
+  padding: 12px 0;
+  border-radius: 30px;
+  font-size: 1.2rem;
+  box-shadow: 0 5px 0 #6d2e1f;
+  text-shadow: 1px 1px 0 #6d2e1f;
+  letter-spacing: 2px;
+}
+
+.calendar-table td {
+  background: linear-gradient(145deg, #fff9ed, #ffefe0);
+  border-radius: 25px;
+  padding: 8px;
+  box-shadow: 0 8px 0 #c9a87c, 0 5px 15px rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+  border: 2px solid #e2c29b;
+  position: relative;
+  overflow: hidden;
+}
+
+.calendar-table td::before {
+  content: "●";
+  position: absolute;
+  top: 2px;
+  right: 5px;
+  font-size: 8px;
+  color: #b54a35;
+  opacity: 0.3;
+}
+
+.calendar-table td a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 70px;
+  text-decoration: none;
+  color: #4a2e1e;
+  font-weight: 700;
+  font-size: 1.5rem;
+  transition: 0.2s;
+  text-shadow: 0 2px 3px rgba(255, 255, 200, 0.8);
+}
+
+.calendar-table td:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 0 #b58b5b, 0 10px 20px rgba(180, 90, 30, 0.3);
+  background: linear-gradient(145deg, #ffe9d0, #ffdbb5);
+}
+
+.calendar-table td:hover a {
+  color: #9e2a2b;
+  transform: scale(1.1);
+}
+
+/* 有事件标记的日期加个小标记 */
+.calendar-table td:has(a[href])::after {
+  content: "📌";
+  position: absolute;
+  bottom: 2px;
+  left: 5px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.calendar-table td:has(a[href]) a {
+  font-weight: 800;
+  color: #b54a35;
+}
+
+/* 月份切换按钮 */
+.calendar-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.calendar-nav-btn {
+  background: #dbbc8c;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #4a2e1e;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #b58b5b;
+  transition: 0.1s;
+  border: 2px solid #ffeac2;
+}
+
+.calendar-nav-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 #b58b5b;
+  background: #e8ca9c;
+}
+
+.calendar-nav-btn:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #b58b5b;
+}
+
+.calendar-month {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #9e2a2b;
+  background: #fff6e5;
+  padding: 10px 40px;
+  border-radius: 60px;
+  border: 3px solid #d6b28c;
+  box-shadow: inset 0 2px 8px #ffefd0;
+}

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="css/yls.css">
+  <title>中国红色纪念日历 · 历史上的今天</title>
+  <style>
+    /* 主页新增样式 */
+    .today-card {
+      background: #fff6e5;
+      border-radius: 40px;
+      padding: 25px 30px;
+      margin-bottom: 30px;
+      border-left: 12px solid #b54a35;
+      box-shadow: 0 10px 20px rgba(150, 70, 20, 0.15);
+      transition: 0.3s;
+    }
+    
+    .today-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 30px rgba(150, 70, 20, 0.25);
+    }
+    
+    .today-title {
+      color: #9e2a2b;
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .today-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    .today-item {
+      font-size: 1.2rem;
+      color: #2d2418;
+      padding: 8px 15px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 40px;
+    }
+    
+    .hot-dates {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+    
+    .hot-btn {
+      background: #9e2a2b;
+      color: #ffecbf;
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      border: 2px solid #d6a15a;
+      transition: 0.3s;
+      box-shadow: 0 6px 12px rgba(160, 60, 30, 0.25);
+    }
+    
+    .hot-btn:hover {
+      background: #b53a3b;
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 12px 24px rgba(180, 70, 30, 0.4);
+      color: white;
+    }
+    
+    .quote-box {
+      background: #ecdcc0;
+      padding: 16px 25px;
+      border-radius: 60px;
+      margin: 30px 0;
+      color: #4a2e1e;
+      font-size: 1.3rem;
+      font-style: italic;
+      text-align: center;
+      border: 2px solid #d6b28c;
+      box-shadow: inset 0 2px 8px rgba(255, 245, 230, 0.8);
+      overflow: hidden;
+    }
+    
+    .quote-text {
+      animation: slide 15s infinite alternate;
+    }
+    
+    @keyframes slide {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(10px); }
+      100% { transform: translateX(-10px); }
+    }
+    
+    .search-box {
+      display: flex;
+      justify-content: center;
+      margin: 30px 0 20px;
+    }
+    
+    .search-input {
+      padding: 16px 25px;
+      width: 350px;
+      border-radius: 60px 0 0 60px;
+      border: 2px solid #d6b28c;
+      border-right: none;
+      outline: none;
+      font-size: 1rem;
+      background: #fffcf5;
+    }
+    
+    .search-input:focus {
+      border-color: #b54a35;
+    }
+    
+    .search-btn {
+      background: #9e2a2b;
+      color: white;
+      border: 2px solid #d6b28c;
+      border-left: none;
+      padding: 0 35px;
+      border-radius: 0 60px 60px 0;
+      font-weight: bold;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      letter-spacing: 2px;
+    }
+    
+    .search-btn:hover {
+      background: #b53a3b;
+    }
+    
+    .image-gallery {
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 40px 0 20px;
+    }
+    
+    .image-card {
+      background: white;
+      border-radius: 35px;
+      padding: 18px 18px 15px;
+      box-shadow: 0 15px 25px rgba(100, 50, 20, 0.2);
+      transition: 0.3s;
+      border: 2px solid #e2c29b;
+    }
+    
+    .image-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 25px 35px rgba(150, 70, 30, 0.3);
+      border-color: #b86b3a;
+    }
+    
+    .image-card img {
+      height: 130px;
+      width: auto;
+      border-radius: 25px;
+      object-fit: cover;
+    }
+    
+    .image-card p {
+      text-align: center;
+      margin-top: 12px;
+      font-weight: bold;
+      color: #5a3b24;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="dh">
+    <div class="dhz">
+      <ul>
+        <li><a href="sign2.html">登录</a></li>
+        <li><a href="enroll.html">注册</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <section>
+    <h1 class="hong">中国</h1>
+    <h1><span class="dabt">那些难以忘怀的事</span></h1>
+    <p style="color: #6b4f33; font-size: 1.2rem;">📅 点击日期 · 回望历史</p>
+  </section>
+
+  <!-- 1. 搜索框 -->
+  <div class="search-box">
+    <input type="text" placeholder="🔍 搜索历史事件、人物、日期..." class="search-input">
+    <button class="search-btn" onclick="checkSecret()">搜 索</button>
+  </div>
+
+  <!-- 2. 今日历史上的今天 -->
+  <div class="today-card">
+    <div class="today-title">
+      <span>📆 3月11日 · 历史上的今天</span>
+    </div>
+    <div class="today-list">
+      <div class="today-item">🔹 1161年——南宋发行纸币“会子”</div>
+      <div class="today-item">🔹 1912年——孙中山下令劝禁缠足</div>
+      <div class="today-item">🔹 1990年——立陶宛独立</div>
+    </div>
+  </div>
+
+  <!-- 3. 名言轮播 -->
+  <div class="quote-box">
+    <span class="quote-text">⭐ 以史为镜，可以知兴替 · 忘记历史就意味着背叛 ⭐</span>
+  </div>
+
+  <!-- 4. 热门日期快速入口 -->
+  <div class="hot-dates">
+    <a href="1hao.html" class="hot-btn">🎆 元旦 · 1月1日</a>
+    <a href="15hao.html" class="hot-btn">🏮 元宵 · 2月15日</a>
+    <a href="4hao.html" class="hot-btn">🌿 清明 · 4月5日</a>
+    <a href="7hao.html" class="hot-btn">⚓ 建党节 · 7月1日</a>
+    <a href="8hao.html" class="hot-btn">⭐ 国庆 · 10月1日</a>
+  </div>
+
+  <!-- 5. 日历表格（原有） -->
+  <section>
+   <!-- 日历区域 - 爆改版 -->
+<div class="calendar-wrapper">
+  <div class="calendar-nav">
+    <button class="calendar-nav-btn">〈</button>
+    <div class="calendar-month">2026年3月</div>
+    <button class="calendar-nav-btn">〉</button>
+  </div>
+  
+  <table class="calendar-table">
+    <tr>
+      <th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th><th>日</th>
+    </tr>
+    <tr>
+      <td><a href="1hao.html">1</a></td><td><a href="2hao.html">2</a></td><td><a href="3hao.html">3</a></td><td><a>4</a></td><td><a>5</a></td><td><a>6</a></td><td><a>7</a></td>
+    </tr>
+    <tr>
+      <td><a>8</a></td><td><a>9</a></td><td><a>10</a></td><td><a>11</a></td><td><a>12</a></td><td><a>13</a></td><td><a>14</a></td>
+    </tr>
+    <tr>
+      <td><a href="15hao.html">15</a></td><td><a>16</a></td><td><a>17</a></td><td><a>18</a></td><td><a>19</a></td><td><a>20</a></td><td><a>21</a></td>
+    </tr>
+    <tr>
+      <td><a>22</a></td><td><a>23</a></td><td><a>24</a></td><td><a>25</a></td><td><a>26</a></td><td><a>27</a></td><td><a>28</a></td>
+    </tr>
+    <tr>
+      <td><a>29</a></td><td><a>30</a></td><td><a>31</a></td><td></td><td></td><td></td><td></td>
+    </tr>
+  </table>
+</div>
+  </section>
+
+  <!-- 6. 图片卡片区域（升级版） -->
+  <div class="image-gallery">
+    <div class="image-card">
+      <img src="zp/1.jpg" alt="历史图片">
+      <p>开国大典 · 1949</p>
+    </div>
+    <div class="image-card">
+      <img src="zp/2.jpg" alt="历史图片">
+      <p>抗日战争 · 胜利</p>
+    </div>
+    <div class="image-card">
+      <img src="zp/3.jpg" alt="历史图片">
+      <p>改革开放 · 春天</p>
+    </div>
+  </div>
+
+  <!-- 底部留白 -->
+  <div style="height: 30px;"></div>
+
+  <script>
+    // ===== 彩蛋1：点击“中国”10次触发 =====
+    let clickCount = 0;
+    document.querySelector('.hong').addEventListener('click', function() {
+      clickCount++;
+      if (clickCount >= 10) {
+        alert('🎉 发现彩蛋！中国历史五千年，你点了十次，奖励你一个冷知识：中国历史上最长的朝代是周朝，约790年！');
+        clickCount = 0;
+      }
+    });
+
+    // ===== 彩蛋2：双击空白日历格跳随机页面 =====
+    setTimeout(() => {
+      document.querySelectorAll('.calendar-table td:not(:has(a[href]))').forEach(td => {
+        td.addEventListener('dblclick', function() {
+          const randomPages = ['1hao.html', '2hao.html', '3hao.html', '15hao.html'];
+          const randomPage = randomPages[Math.floor(Math.random() * randomPages.length)];
+          window.location.href = randomPage;
+        });
+      });
+    }, 500);
+
+    // ===== 彩蛋3：搜索框输入暗号跳转满屏爱心星星 =====
+    window.checkSecret = function() {
+      const input = document.querySelector('.search-input').value;
+      // 暗号可以自己定，比如 "星星"、"love"、"历史"、"彩蛋" 都行
+      if (input === '刘怡涵') {
+        window.location.href = 'eggs.html';  // 跳转到满屏掉落页
+      } else {
+        alert('🔍 没找到，试试输入“星星”或“彩蛋”？');
+      }
+    }
+  </script>
+</body>
+</html>

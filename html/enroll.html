@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="css/yls.css">
+  <title>注册 · 中国红色纪念日历</title>
+  <style>
+    /* 登录注册专用样式 */
+    .auth-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 70vh;
+    }
+    
+    .auth-card {
+      background: rgba(255, 248, 235, 0.95);
+      backdrop-filter: blur(5px);
+      padding: 40px 50px;
+      border-radius: 60px;
+      box-shadow: 0 20px 40px rgba(150, 70, 20, 0.25);
+      border: 2px solid #d6b28c;
+      width: 100%;
+      max-width: 450px;
+    }
+    
+    .auth-title {
+      color: #a82424;
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 30px;
+      letter-spacing: 4px;
+      border-bottom: 3px double #c39a6b;
+      padding-bottom: 15px;
+    }
+    
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .auth-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    
+    .auth-row label {
+      color: #4a3729;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-left: 10px;
+    }
+    
+    .auth-input {
+      padding: 14px 20px;
+      border: 2px solid #d6b28c;
+      border-radius: 40px;
+      font-size: 1rem;
+      background: #fffcf5;
+      outline: none;
+      transition: 0.2s;
+    }
+    
+    .auth-input:focus {
+      border-color: #b54a35;
+      box-shadow: 0 0 0 4px rgba(200, 90, 50, 0.15);
+    }
+    
+    .auth-btn {
+      background: #9e2a2b;
+      color: #ffecbf;
+      border: none;
+      padding: 14px;
+      border-radius: 40px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 10px;
+      border: 1px solid #d6a15a;
+    }
+    
+    .auth-btn:hover {
+      background: #b53a3b;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(160, 60, 30, 0.3);
+    }
+    
+    .auth-links {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    
+    .auth-links a {
+      color: #8b5a3a;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 20px;
+      border-radius: 40px;
+      background: rgba(215, 180, 140, 0.2);
+      transition: 0.2s;
+    }
+    
+    .auth-links a:hover {
+      background: #d6b28c;
+      color: #2d1e12;
+    }
+  </style>
+</head>
+<body>
+  <div class="dh">
+    <div class="dhz">
+      <ul>
+        <li><a href="index.html">返回主页</a></li>
+        <li><a href="sign2.html">登录</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="auth-container">
+    <div class="auth-card">
+      <h2 class="auth-title">注 册</h2>
+      
+      <form class="auth-form">
+        <div class="auth-row">
+          <label>📛 用户名</label>
+          <input type="text" class="auth-input" placeholder="请输入用户名">
+        </div>
+        
+        <div class="auth-row">
+          <label>🔒 密码</label>
+          <input type="password" class="auth-input" placeholder="请输入密码">
+        </div>
+        
+        <div class="auth-row">
+          <label>🔒 确认密码</label>
+          <input type="password" class="auth-input" placeholder="请再次输入密码">
+        </div>
+        
+        <button type="submit" class="auth-btn">注 册</button>
+      </form>
+      
+      <div class="auth-links">
+        <a href="sign2.html">← 返回登录页</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
